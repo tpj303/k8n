@@ -1,0 +1,28 @@
+name: CI-Workflow-Demo
+
+# 當程式碼 Push 到 main 分支時觸發
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 檢出程式碼 (Checkout)
+      uses: actions/checkout@v3
+
+    - name: 執行測試腳本
+      run: |
+        echo "正在模擬建置流程..."
+        echo "Hello HiSKIO, GitHub Action is working!"
+        date
+
+    - name: 檢查環境版本
+      run: |
+        node -v
+        docker -v
+        kubectl version --client
